@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sangre de Tigre - Siente el Rugido</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES Y ESTILOS GLOBALES --- */
+        :root {
+            --rojo-sangre: #D32F2F;
+            --naranja-fuerte: #FF6F00;
+            --negro-fondo: #0a0a0a;
+            --blanco-hielo: #FFFFFF;
+            --gris-texto: #cccccc;
+            --font-display: 'Bebas Neue', sans-serif;
+            --font-headline: 'Anton', sans-serif;
+            --font-body: 'Roboto', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--negro-fondo);
+            color: var(--blanco-hielo);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-headline);
+            font-weight: normal;
+        }
+        
+        h1 {
+            font-family: var(--font-display);
+            letter-spacing: 2px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* --- ENCABEZADO (HERO SECTION) --- */
+        .hero {
+            height: 100vh;
+            /* MODIFICADO: Se cambió la imagen de fondo por 'fondo.jpg'. 
+               Se usó 'contain' para que el logo se vea completo y se ajustó el gradiente para mejor visibilidad. */
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('fondo.jpg') no-repeat center center/contain;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 6rem;
+            color: var(--blanco-hielo);
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+            line-height: 1.1;
+        }
+
+        .hero-content .subheadline {
+            font-size: 1.5rem;
+            max-width: 700px;
+            margin: 20px auto 30px;
+            color: var(--gris-texto);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 35px;
+            background-color: var(--rojo-sangre);
+            color: var(--blanco-hielo);
+            text-decoration: none;
+            font-family: var(--font-headline);
+            font-size: 1.2rem;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            border: 2px solid var(--rojo-sangre);
+        }
+
+        .cta-button:hover {
+            background-color: var(--naranja-fuerte);
+            border-color: var(--naranja-fuerte);
+            transform: scale(1.05);
+        }
+
+        /* --- SECCIÓN DE CARACTERÍSTICAS --- */
+        #features {
+            background-color: #111;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .feature-item i {
+            font-size: 3rem;
+            color: var(--rojo-sangre);
+            margin-bottom: 15px;
+        }
+
+        .feature-item h3 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--naranja-fuerte);
+            margin-bottom: 10px;
+        }
+        
+        .feature-item p {
+            color: var(--gris-texto);
+        }
+
+        /* --- SECCIÓN DE IMAGEN DEL PRODUCTO --- */
+        .product-showcase {
+            height: 60vh;
+            /* MODIFICADO: Se cambió la imagen del placeholder por 'producto.jpg' y se ajustó el gradiente. */
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('producto.jpg') no-repeat center center/contain;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .product-showcase .overlay-text {
+            font-family: var(--font-headline);
+            font-size: 3rem;
+            color: var(--blanco-hielo);
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+            max-width: 600px;
+            padding: 0 20px;
+        }
+
+        /* --- SECCIÓN DE LLAMADOS DE ATENCIÓN --- */
+        #callouts {
+            text-align: center;
+        }
+        
+        .callouts-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .callout {
+            font-family: var(--font-display);
+            font-size: 2.8rem;
+            padding: 20px;
+            border-left: 5px solid var(--rojo-sangre);
+            background: #1a1a1a;
+            letter-spacing: 1px;
+        }
+        
+        .callout:nth-child(2) {
+             border-left-color: var(--naranja-fuerte);
+        }
+
+        /* --- SECCIÓN DE FORMULARIO --- */
+        #contact {
+            background-color: #111;
+        }
+        
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .contact-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .contact-content p {
+            color: var(--gris-texto);
+            margin-bottom: 30px;
+        }
+        
+        .contact-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .contact-form input {
+            width: 100%;
+            padding: 15px;
+            background-color: #222;
+            border: 1px solid #444;
+            border-radius: 5px;
+            color: var(--blanco-hielo);
+            font-family: var(--font-body);
+            font-size: 1rem;
+        }
+
+        .contact-form input:focus {
+            outline: none;
+            border-color: var(--rojo-sangre);
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--rojo-sangre);
+            color: var(--blanco-hielo);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: var(--font-headline);
+            font-size: 1.2rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .submit-button:hover {
+            background-color: var(--naranja-fuerte);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--negro-fondo);
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid #222;
+        }
+        
+        .footer-content h3 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--rojo-sangre);
+            margin-bottom: 20px;
+        }
+        
+        .footer-content p {
+            margin-bottom: 10px;
+            color: var(--gris-texto);
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 4rem;
+            }
+
+            .hero-content .subheadline {
+                font-size: 1.2rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .product-showcase .overlay-text {
+                font-size: 2.2rem;
+            }
+            
+            .callout {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            .hero-content .subheadline {
+                font-size: 1rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Siente el rugido. Bebe la fuerza.</h1>
+            <p class="subheadline">Sangre de Tigre no es solo una bebida, es una experiencia helada que despierta tus sentidos y enciende tu energía. ¡Frescura extrema, sabor indomable!</p>
+            <a href="#contact" class="cta-button">¡Quiero probarla!</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="features">
+            <div class="container">
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <i class="fa-solid fa-snowflake"></i>
+                        <h3>Ultra Refrescante</h3>
+                        <p>Una ola de frescura que te recorre desde el primer sorbo, diseñada para revivirte al instante.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-bolt"></i>
+                        <h3>Energía Natural</h3>
+                        <p>Impulso potente de extractos naturales para que rindas al máximo sin caídas abruptas.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-fire-flame-curved"></i>
+                        <h3>Sabor Salvaje</h3>
+                        <p>Una combinación de sabores exóticos y atrevidos que no se parece a nada que hayas probado antes.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-paw"></i>
+                        <h3>Activa tu Instinto</h3>
+                        <p>Despierta tu lado más agudo y enfocado. La concentración que necesitas para cazar tus objetivos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-showcase">
+            <div class="overlay-text">¡Prepárate para liberar a la bestia que llevas dentro!</div>
+        </section>
+
+        <section id="callouts">
+            <div class="container">
+                <div class="callouts-container">
+                    <div class="callout">¿Te atreves a probarla?</div>
+                    <div class="callout">No es una bebida. Es una transformación.</div>
+                    <div class="callout">Solo para los que aguantan el rugido.</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <div class="contact-content">
+                    <h2>Únete a la manada</h2>
+                    <p>Déjanos tu email y te avisamos cuando llegue la bestia a tu ciudad.</p>
+                    <form action="#" method="POST" class="contact-form">
+                        <div class="form-group">
+                            <input type="text" name="name" placeholder="Tu Nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="Tu Correo Electrónico" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" name="phone" placeholder="Tu Teléfono (Opcional)">
+                        </div>
+                        <button type="submit" class="submit-button">¡Quiero una Sangre de Tigre!</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container footer-content">
+            <h3>Sangre de Tigre</h3>
+            <p><i class="fa-solid fa-phone"></i> +1 (555) 123-4567</p>
+            <p><i class="fa-solid fa-envelope"></i> contacto@sangredetigre.com</p>
+            <p><i class="fa-solid fa-location-dot"></i> Calle Ficticia 123, Ciudad Imaginaria</p>
+        </div>
+    </footer>
+
+</body>
+</html>
